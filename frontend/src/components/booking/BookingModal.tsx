@@ -32,9 +32,14 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      // Открыли с карточки — в списке всегда услуга этой карточки, даже если раньше выбирали другую.
+      const select = dialog.querySelector<HTMLSelectElement>("[name=service]");
+      if (select && serviceId) select.value = String(serviceId);
+      dialog.showModal();
+    }
     if (!open && dialog.open) dialog.close();
-  }, [open]);
+  }, [open, serviceId]);
 
   const setMyRequest = (value: PublicRequest | null) => queryClient.setQueryData(MY_REQUEST_KEY, value);
 
@@ -86,7 +91,10 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
       ref={ref}
       className={styles.dialog}
       aria-labelledby="booking-title"
-      onClose={handleClose}
+      onClose={() => {
+        // Событие может прийти с задержкой, когда окно уже открыли снова, — тогда его не трогаем.
+        if (!ref.current?.open) handleClose();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
@@ -122,19 +130,19 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
               e.preventDefault();
               if (create.isPending) return;
               const data = new FormData(e.currentTarget);
+              const service = Number(data.get("service"));
               const name = String(data.get("name") ?? "").trim();
               const phone = String(data.get("phone") ?? "").trim();
 
-              const found = validateBooking(name, phone);
+              const found = validateBooking(service, name, phone);
               setErrors(found);
               setFormError(null);
-              if (found.name || found.phone) {
-                e.currentTarget
-                  .querySelector<HTMLInputElement>(found.name ? "[name=name]" : "[name=phone]")
-                  ?.focus();
+              const firstInvalid = (["service", "name", "phone"] as const).find((field) => found[field]);
+              if (firstInvalid) {
+                e.currentTarget.querySelector<HTMLElement>(`[name=${firstInvalid}]`)?.focus();
                 return;
               }
-              create.mutate({ serviceId: Number(data.get("service")), name, phone });
+              create.mutate({ serviceId: service, name, phone });
             }}
           >
             <label className={styles.field}>
@@ -142,16 +150,27 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
               <select
                 className={styles.input}
                 name="service"
-                defaultValue={serviceId ?? services[0]?.id}
+                defaultValue={serviceId ?? ""}
                 disabled={servicesLoading}
+                required
+                aria-invalid={!!errors.service}
+                aria-describedby={errors.service ? "booking-service-error" : undefined}
+                onChange={() => errors.service && setErrors((p) => ({ ...p, service: undefined }))}
               >
-                {servicesLoading && <option>Загрузка…</option>}
+                <option value="" disabled>
+                  {servicesLoading ? "Загрузка…" : "Выберите услугу"}
+                </option>
                 {services.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.title} · {formatPrice(s.price)}
                   </option>
                 ))}
               </select>
+              {errors.service && (
+                <small id="booking-service-error" className={styles.error} role="alert">
+                  {errors.service}
+                </small>
+              )}
             </label>
 
             <div className={styles.row}>
