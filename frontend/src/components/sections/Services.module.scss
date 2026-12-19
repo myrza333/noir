@@ -1,0 +1,181 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.grid {
+  display: grid;
+  gap: 20px;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $surface;
+  overflow: hidden;
+  transition:
+    transform 0.4s $ease,
+    border-color 0.4s $ease,
+    background-color 0.4s $ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: $border-strong;
+    background: $surface-hover;
+
+    img {
+      transform: scale(1.05);
+      filter: grayscale(0.3) brightness(0.9);
+    }
+  }
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    filter: grayscale(0.9) contrast(1.05) brightness(0.8);
+    transition:
+      transform 0.7s $ease,
+      filter 0.7s $ease;
+  }
+}
+
+.num {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: $radius-pill;
+  background: rgba($bg, 0.6);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 24px 28px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.name {
+  font-family: $font-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.price {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: $accent-soft;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+
+  span {
+    padding: 4px 10px;
+    border: 1px solid $border;
+    border-radius: $radius-pill;
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+.action {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.booked {
+  border-color: rgba($accent-soft, 0.55);
+  box-shadow: 0 0 0 1px rgba($accent-soft, 0.25), 0 24px 60px -30px rgba($accent, 0.9);
+}
+
+.bookedBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border-radius: $radius-pill;
+  background: $accent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  animation: badgeIn 0.4s $ease;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@keyframes badgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+}
+
+// Заглушки, пока услуги загружаются: та же высота, что у карточки.
+.skeleton {
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $surface;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(100deg, $surface 30%, $surface-hover 50%, $surface 70%) 0 0 / 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    height: 150px;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.loadError {
+  padding: 24px;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  color: $text-muted;
+}

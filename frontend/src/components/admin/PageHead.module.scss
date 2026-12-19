@@ -1,0 +1,23 @@
+@use "../../styles/variables" as *;
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.desc {
+  margin-top: 10px;
+  color: $text-muted;
+  font-size: 15px;
+}

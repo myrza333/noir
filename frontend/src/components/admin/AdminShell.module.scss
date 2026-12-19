@@ -1,0 +1,157 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.shell {
+  min-height: 100dvh;
+  display: grid;
+
+  @include lg {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px $gutter;
+  border-bottom: 1px solid $border;
+  background: rgba($bg-elevated, 0.92);
+  backdrop-filter: blur(16px);
+
+  @include lg {
+    height: 100dvh;
+    padding: 28px 20px;
+    border-bottom: none;
+    border-right: 1px solid $border;
+    gap: 32px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @include lg {
+    padding-inline: 8px;
+  }
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: rgba($accent, 0.18);
+  color: $accent-soft;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+
+  @include lg {
+    flex-direction: column;
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-muted;
+  transition:
+    background-color 0.2s $ease,
+    color 0.2s $ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $text;
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.active {
+  color: $text;
+  background: rgba(255, 255, 255, 0.08);
+
+  svg {
+    color: $accent-soft;
+  }
+}
+
+.count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: $radius-pill;
+  background: $accent;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.bottom {
+  display: none;
+  margin-top: auto;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+
+  @include lg {
+    display: flex;
+  }
+}
+
+.user {
+  padding: 6px 14px 12px;
+  font-size: 13px;
+  color: $text-subtle;
+
+  strong {
+    display: block;
+    color: $text;
+    font-weight: 600;
+  }
+}
+
+.mobileLogout {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid $border-strong;
+  border-radius: 50%;
+
+  @include lg {
+    display: none;
+  }
+}
+
+.main {
+  min-width: 0;
+  padding: 28px $gutter 64px;
+
+  @include lg {
+    padding: 40px 48px 64px;
+  }
+}
+
+button.link {
+  width: 100%;
+  text-align: left;
+}

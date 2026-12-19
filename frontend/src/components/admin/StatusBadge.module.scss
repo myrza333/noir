@@ -1,0 +1,35 @@
+@use "../../styles/variables" as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.pending {
+  background: rgba(240, 190, 110, 0.12);
+  color: #f0c27a;
+}
+
+.booked {
+  background: rgba(110, 200, 140, 0.12);
+  color: #8fd6a6;
+}
+
+.cancelled {
+  background: rgba(255, 255, 255, 0.06);
+  color: $text-subtle;
+}

@@ -1,0 +1,96 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: $radius-pill;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s $ease,
+    border-color 0.25s $ease,
+    color 0.25s $ease,
+    transform 0.25s $ease,
+    box-shadow 0.25s $ease;
+  @include focus-ring;
+
+  svg {
+    transition: transform 0.3s $ease;
+  }
+
+  &:hover svg {
+    transform: translateX(2px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.sm {
+  height: 40px;
+  padding: 0 18px;
+}
+
+.primary {
+  background: $accent;
+  color: #fff;
+  box-shadow: 0 8px 24px -10px rgba($accent, 0.9);
+
+  &:hover {
+    background: $accent-hover;
+    box-shadow: 0 12px 32px -10px rgba($accent-hover, 1);
+  }
+}
+
+.ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-strong;
+  color: $text;
+  backdrop-filter: blur(12px);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+.link {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  color: $text;
+
+  &:hover {
+    color: $accent-soft;
+  }
+}
+
+.iconWrap {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: -10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -1,0 +1,27 @@
+@use "variables" as *;
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $accent-soft;
+    outline-offset: 3px;
+  }
+}

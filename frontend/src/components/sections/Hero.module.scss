@@ -1,0 +1,119 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - 76px);
+  margin-top: -76px;
+  padding-top: 76px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  @include lg {
+    left: 38%;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  }
+
+  img {
+    object-fit: cover;
+    object-position: 60% 30%;
+    filter: grayscale(0.85) contrast(1.08) brightness(0.72);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba($bg, 0.55) 0%, rgba($bg, 0.78) 55%, $bg 100%);
+
+    @include lg {
+      background: linear-gradient(0deg, $bg 0%, transparent 30%);
+    }
+  }
+}
+
+.inner {
+  @include container;
+  padding-block: 64px 96px;
+}
+
+.content {
+  max-width: 620px;
+  animation: rise 0.9s $ease both;
+}
+
+.title {
+  margin-top: 28px;
+  font-family: $font-serif;
+  font-size: clamp(88px, 15vw, 168px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+}
+
+.dot {
+  color: $accent-dot;
+}
+
+.tagline {
+  margin-top: 28px;
+  font-family: $font-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-top: 20px;
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: $text-muted;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.badge {
+  position: absolute;
+  right: $gutter;
+  bottom: 40px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: $text-muted;
+
+  @include lg {
+    display: inline-flex;
+  }
+
+  &::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: $accent-soft;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

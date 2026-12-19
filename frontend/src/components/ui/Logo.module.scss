@@ -1,0 +1,25 @@
+@use "../../styles/variables" as *;
+
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.word {
+  font-family: $font-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.dot {
+  color: $accent-dot;
+}
+
+.sub {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: $text-muted;
+}

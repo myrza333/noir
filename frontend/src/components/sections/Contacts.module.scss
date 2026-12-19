@@ -1,0 +1,114 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.grid {
+  display: grid;
+  gap: 20px;
+
+  @include lg {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $surface;
+  transition:
+    border-color 0.25s $ease,
+    background-color 0.25s $ease;
+}
+
+a.card:hover {
+  border-color: $border-strong;
+  background: $surface-hover;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba($accent, 0.18);
+  color: $accent-soft;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $text-subtle;
+}
+
+.value {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.map {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 340px;
+  padding: 32px;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 30%, rgba($accent, 0.35), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    $bg-elevated;
+}
+
+.pin {
+  position: absolute;
+  top: 30%;
+  left: 70%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: $accent;
+  color: #fff;
+  box-shadow: 0 0 0 10px rgba($accent, 0.25), 0 0 0 22px rgba($accent, 0.1);
+}
+
+.mapTitle {
+  font-family: $font-serif;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.mapText {
+  margin-top: 8px;
+  color: $text-muted;
+}
+
+.mapActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}

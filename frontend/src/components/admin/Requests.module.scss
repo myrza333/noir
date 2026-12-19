@@ -1,0 +1,231 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+
+  @include md {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  padding: 18px 20px;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+
+  strong {
+    display: block;
+    font-family: $font-serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  span {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+.statAccent {
+  border-color: rgba($accent, 0.5);
+  background: linear-gradient(160deg, rgba($accent, 0.25), $surface 70%);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid $border;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.02);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tab {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: $radius-pill;
+  font-size: 13px;
+  font-weight: 500;
+  color: $text-muted;
+  transition:
+    background-color 0.2s $ease,
+    color 0.2s $ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $text;
+  }
+
+  span {
+    margin-left: 6px;
+    color: $text-subtle;
+  }
+}
+
+.tabActive {
+  background: rgba(255, 255, 255, 0.1);
+  color: $text;
+}
+
+.search {
+  width: 100%;
+
+  @include md {
+    width: 280px;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+  transition: border-color 0.2s $ease;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+
+  @include lg {
+    grid-template-columns: 1fr 1.1fr 1.3fr 300px;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+.isNew {
+  border-left: 3px solid $accent;
+}
+
+.client {
+  strong {
+    display: block;
+    font-size: 16px;
+  }
+
+  a {
+    font-size: 14px;
+    color: $accent-soft;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.service {
+  font-size: 14px;
+
+  span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: $text-subtle;
+  }
+}
+
+.noteInput {
+  height: 40px;
+  font-size: 14px;
+}
+
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  @include lg {
+    justify-content: flex-end;
+    min-width: 260px;
+  }
+}
+
+.action {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-strong;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s $ease,
+    border-color 0.2s $ease;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.actionPrimary {
+  border-color: transparent;
+  background: $accent;
+  color: #fff;
+
+  &:hover {
+    background: $accent-hover;
+  }
+}
+
+.empty {
+  padding: 48px 20px;
+  border: 1px dashed $border-strong;
+  border-radius: $radius;
+  text-align: center;
+  color: $text-muted;
+}
+
+.newMark {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: $radius-pill;
+  background: $accent;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 2px;
+}
+
+.error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(224, 112, 122, 0.4);
+  border-radius: $radius-sm;
+  background: rgba(224, 112, 122, 0.08);
+  font-size: 14px;
+  color: #f09aa1;
+}
+
+.action:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

@@ -1,0 +1,32 @@
+// Цвета взяты из шаблона, слегка выровнены
+$bg: #0f0e0e;
+$bg-elevated: #161414;
+$surface: #1b1818;
+$surface-hover: #221e1e;
+$border: rgba(255, 255, 255, 0.08);
+$border-strong: rgba(255, 255, 255, 0.16);
+
+$text: #f3ede7;
+$text-muted: #b9b0a8;
+$text-subtle: #7d746d;
+
+$accent: #8a2b35;
+$accent-hover: #a2343f;
+$accent-soft: #e1a1a5;
+$accent-dot: #b95762;
+
+$radius-sm: 10px;
+$radius: 16px;
+$radius-lg: 24px;
+$radius-pill: 999px;
+
+$container: 1280px;
+$gutter: clamp(20px, 4vw, 48px);
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+$font-sans: var(--font-sans), system-ui, sans-serif;
+$font-serif: var(--font-serif), Georgia, serif;
+
+$bp-md: 768px;
+$bp-lg: 1024px;
