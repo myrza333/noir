@@ -1,13 +1,13 @@
 import { Router } from "express";
 import * as admin from "../controllers/admin.controller";
 import { login, logout, me } from "../controllers/auth.controller";
-import { loginLimit } from "../middlewares/rateLimits";
+import { loginConnectionLimit, loginLimit } from "../middlewares/rateLimits";
 import { requireAdmin } from "../middlewares/requireAdmin";
 
 const router = Router();
 
 // Открытые маршруты
-router.post("/login", loginLimit, login);
+router.post("/login", loginConnectionLimit, loginLimit, login);
 router.post("/logout", logout);
 
 // Всё ниже — только для вошедшего барбера
