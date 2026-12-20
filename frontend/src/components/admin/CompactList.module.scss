@@ -1,0 +1,136 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+// Короткий список для телефона: одна панель, строки разделены линиями.
+.list {
+  list-style: none;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+  overflow: hidden;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+
+  & + & {
+    border-top: 1px solid $border;
+  }
+}
+
+.open {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 8px 14px;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent-soft;
+    outline-offset: -3px;
+  }
+
+  > svg {
+    flex-shrink: 0;
+    color: $text-subtle;
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+
+  strong,
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  small {
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  strong {
+    min-width: 0;
+  }
+}
+
+.booked {
+  color: #8fd6a6;
+}
+
+.new {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: $radius-pill;
+  background: $accent;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.call {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 8px;
+  border-radius: 50%;
+  color: $accent-soft;
+  @include focus-ring;
+
+  &:active {
+    background: rgba($accent, 0.3);
+  }
+}
+
+.thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    filter: grayscale(0.8);
+  }
+}
+
+.off {
+  opacity: 0.5;
+}
+
+.more {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: $accent-soft;
+  @include focus-ring;
+}

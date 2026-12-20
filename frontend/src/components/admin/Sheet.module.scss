@@ -1,0 +1,152 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  border: 1px solid $border-strong;
+  border-bottom: none;
+  border-radius: $radius-lg $radius-lg 0 0;
+  background: $bg-elevated;
+  color: $text;
+  overscroll-behavior: contain;
+
+  &[open] {
+    animation: rise 0.3s $ease;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  min-width: 0;
+  padding-top: 6px;
+  font-family: $font-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  @include focus-ring;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 14px;
+  color: $text-muted;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: $radius-sm;
+  background: rgba($accent, 0.22);
+  font-weight: 600;
+  @include focus-ring;
+
+  svg {
+    color: $accent-soft;
+  }
+
+  span {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 500;
+    color: $accent-soft;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+
+  // Меньше 16px — и iPhone приближает страницу при нажатии на поле.
+  input {
+    font-size: 16px;
+  }
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.visible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  cursor: pointer;
+
+  small {
+    display: block;
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+.actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+}
+
+.delete {
+  justify-self: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f09aa1;
+  @include focus-ring;
+}
+
+.error {
+  padding: 12px 14px;
+  border: 1px solid rgba(224, 112, 122, 0.4);
+  border-radius: $radius-sm;
+  background: rgba(224, 112, 122, 0.08);
+  font-size: 14px;
+  color: #f09aa1;
+}

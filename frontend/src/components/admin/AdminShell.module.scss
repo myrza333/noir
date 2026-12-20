@@ -3,29 +3,26 @@
 
 .shell {
   min-height: 100dvh;
-  display: grid;
 
   @include lg {
+    display: grid;
     grid-template-columns: 260px 1fr;
   }
 }
 
+// На телефоне боковой панели нет: сверху логотип, разделы — в меню внизу экрана.
 .sidebar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px $gutter;
-  border-bottom: 1px solid $border;
-  background: rgba($bg-elevated, 0.92);
-  backdrop-filter: blur(16px);
+  display: contents;
 
   @include lg {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
     height: 100dvh;
     padding: 28px 20px;
-    border-bottom: none;
+    background: rgba($bg-elevated, 0.92);
     border-right: 1px solid $border;
     gap: 32px;
   }
@@ -35,9 +32,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 10px $gutter 0;
 
   @include lg {
-    padding-inline: 8px;
+    padding: 0 8px;
   }
 }
 
@@ -53,12 +51,21 @@
 }
 
 .nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
+  padding: 6px $gutter calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid $border;
+  background: $bg-elevated;
 
   @include lg {
+    position: static;
     flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    border-top: none;
+    background: none;
   }
 }
 
@@ -132,10 +139,11 @@
 .mobileLogout {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid $border-strong;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: $text-muted;
+  @include focus-ring;
 
   @include lg {
     display: none;
@@ -144,7 +152,7 @@
 
 .main {
   min-width: 0;
-  padding: 28px $gutter 64px;
+  padding: 18px $gutter calc(92px + env(safe-area-inset-bottom));
 
   @include lg {
     padding: 40px 48px 64px;
@@ -154,4 +162,38 @@
 button.link {
   width: 100%;
   text-align: left;
+}
+
+@media (max-width: #{$bp-lg - 0.02px}) {
+  .tag {
+    margin: 0 auto 0 14px;
+  }
+
+  .nav .link {
+    position: relative;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+
+  .nav .active {
+    background: none;
+  }
+
+  .nav .count {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 6px);
+    margin: 0;
+    font-size: 11px;
+  }
+}
+
+// «Открыть сайт» в нижнем меню; на компьютере эта ссылка есть внизу боковой панели.
+.nav .siteLink {
+  @include lg {
+    display: none;
+  }
 }

@@ -55,6 +55,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               {l.count ? <span className={styles.count}>{l.count}</span> : null}
             </Link>
           ))}
+          <a href="/" target="_blank" rel="noopener noreferrer" className={`${styles.link} ${styles.siteLink}`}>
+            <ExternalLink />
+            Сайт
+          </a>
         </nav>
 
         <div className={styles.bottom}>

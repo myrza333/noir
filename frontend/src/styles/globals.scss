@@ -67,3 +67,10 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+// Пока открыто окно, страница под ним не прокручивается (на телефоне полосы прокрутки нет — сдвига не будет).
+@media (max-width: 1023.98px) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}

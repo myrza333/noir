@@ -5,8 +5,10 @@ import { useState } from "react";
 import Button from "@/components/ui/Button";
 import { Check, Trash } from "@/components/ui/Icons";
 import { useAdminServices, useDeleteService, usePatchService } from "@/hooks/useAdmin";
+import { useCompact } from "@/hooks/useCompact";
 import { apiError } from "@/lib/apiError";
 import type { AdminService, ServiceInput } from "@/services/admin.api";
+import ServicesList from "./ServicesList";
 import f from "./forms.module.scss";
 import styles from "./Services.module.scss";
 
@@ -16,6 +18,7 @@ type Draft = Partial<Record<keyof ServiceInput, string>>;
 
 export default function ServicesEditor() {
   const { data: services, isPending, isError } = useAdminServices();
+  const compact = useCompact();
   const patch = usePatchService();
   const remove = useDeleteService();
 
@@ -96,6 +99,7 @@ export default function ServicesEditor() {
   if (isPending) return <div className={styles.empty}>Загрузка…</div>;
   if (isError) return <div className={styles.empty}>Не удалось загрузить услуги. Обновите страницу.</div>;
   if (services.length === 0) return <div className={styles.empty}>Услуг пока нет. Добавьте первую.</div>;
+  if (compact) return <ServicesList services={services} />;
 
   return (
     <>

@@ -4,9 +4,12 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Search } from "@/components/ui/Icons";
 import { ADMIN_POLL_MS, adminKeys, usePatchRequest, useStats } from "@/hooks/useAdmin";
+import { useCompact } from "@/hooks/useCompact";
 import { apiError } from "@/lib/apiError";
 import { formatRequestDate } from "@/lib/formatDate";
+import { telHref } from "@/lib/telHref";
 import { getRequests, type AdminRequest, type RequestStatus } from "@/services/admin.api";
+import RequestsList from "./RequestsList";
 import StatusBadge from "./StatusBadge";
 import f from "./forms.module.scss";
 import styles from "./Requests.module.scss";
@@ -22,9 +25,13 @@ const tabs: { id: Filter; label: string }[] = [
 
 export default function RequestsBoard() {
   const qc = useQueryClient();
-  const [filter, setFilter] = useState<Filter>("all");
+  const compact = useCompact();
+  const [chosen, setFilter] = useState<Filter | null>(null);
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
+
+  // На телефоне сразу показываем тех, кому пора звонить; поиск идёт по всем заявкам.
+  const filter: Filter = chosen ?? (compact && !q ? "pending" : "all");
 
   // Поиск уходит на сервер через 300 мс после последнего нажатия, а не на каждую букву.
   useEffect(() => {
@@ -52,10 +59,13 @@ export default function RequestsBoard() {
   });
 
   const patch = usePatchRequest();
+  // Сохранение заметки кнопки не блокирует: иначе нажатие «Записать» сразу после ввода времени терялось.
+  const statusPending = patch.isPending && patch.variables?.status !== undefined;
   const [actionError, setActionError] = useState<string | null>(null);
   const update = (id: number, body: { status?: RequestStatus; note?: string }) => {
     setActionError(null);
-    patch.mutate({ id, ...body }, { onError: (err) => setActionError(apiError(err).message) });
+    // mutateAsync: ошибка каждого запроса не потеряется, даже если следом ушёл ещё один
+    patch.mutateAsync({ id, ...body }).catch((err) => setActionError(apiError(err).message));
   };
 
   const counts: Record<Filter, number> = {
@@ -128,14 +138,17 @@ export default function RequestsBoard() {
           <div className={styles.empty}>{q || filter !== "all" ? "Заявок не найдено" : "Заявок пока нет"}</div>
         )}
 
-        {list.map((r) => (
+        {compact && list.length > 0 && <RequestsList key={`${filter}-${q}`} requests={list} />}
+
+        {!compact &&
+          list.map((r) => (
           <article key={r.id} className={`${styles.row} ${r.isNew ? styles.isNew : ""}`}>
             <div className={styles.client}>
               <strong>
                 {r.name}
                 {r.isNew && <span className={styles.newMark}>Новая</span>}
               </strong>
-              <a href={`tel:${r.phone.replace(/[^\d+]/g, "")}`}>{r.phone}</a>
+              <a href={telHref(r.phone)}>{r.phone}</a>
             </div>
 
             <div className={styles.service}>
@@ -166,14 +179,14 @@ export default function RequestsBoard() {
                 <>
                   <button
                     className={`${styles.action} ${styles.actionPrimary}`}
-                    disabled={patch.isPending}
+                    disabled={statusPending}
                     onClick={() => update(r.id, { status: "booked" })}
                   >
                     Записать
                   </button>
                   <button
                     className={styles.action}
-                    disabled={patch.isPending}
+                    disabled={statusPending}
                     onClick={() => update(r.id, { status: "cancelled" })}
                   >
                     Отменить
@@ -183,7 +196,7 @@ export default function RequestsBoard() {
               {r.status === "booked" && (
                 <button
                   className={styles.action}
-                  disabled={patch.isPending}
+                  disabled={statusPending}
                   onClick={() => update(r.id, { status: "cancelled" })}
                 >
                   Отменить
