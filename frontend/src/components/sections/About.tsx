@@ -18,7 +18,12 @@ export default function About() {
             <Image src="/images/about.jpg" alt="Интерьер барбершопа" fill sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
           <div className={styles.small}>
-            <Image src="/images/about-tools.jpg" alt="Инструменты барбера" fill sizes="(min-width: 1024px) 22vw, 44vw" />
+            <Image
+              src="/images/about-tools.jpg"
+              alt="Инструменты барбера"
+              fill
+              sizes="(min-width: 1024px) 22vw, 44vw"
+            />
           </div>
         </div>
 
@@ -26,14 +31,12 @@ export default function About() {
           <SectionLabel>02 / О нас</SectionLabel>
           <h2 className={section.title}>Место, где стиль — это ритуал</h2>
           <p className={styles.text}>
-            NOIR — барбершоп для тех, кто ценит точность, спокойную атмосферу и
-            внимание к деталям. Мы не торопимся: каждая стрижка начинается с
-            разговора о том, что подойдёт именно вам.
+            NOIR — барбершоп для тех, кто ценит точность, спокойную атмосферу и внимание к деталям. Мы не торопимся:
+            каждая стрижка начинается с разговора о том, что подойдёт именно вам.
           </p>
           <p className={styles.text}>
-            Работаем на профессиональных инструментах и косметике, следим за
-            трендами, но уважаем классику. Заходите на стрижку — оставайтесь
-            ради атмосферы.
+            Работаем на профессиональных инструментах и косметике, следим за трендами, но уважаем классику. Заходите на
+            стрижку — оставайтесь ради атмосферы.
           </p>
 
           <div className={styles.stats}>

@@ -6,7 +6,6 @@ export type ApiErrorInfo = {
   errors?: Record<string, string>;
 };
 
-/** Достаёт из ошибки axios понятный текст и ошибки по полям, которые вернул бэкенд. */
 export function apiError(err: unknown): ApiErrorInfo {
   if (isAxiosError(err)) {
     if (!err.response) return { message: "Нет связи с сервером. Попробуйте ещё раз." };

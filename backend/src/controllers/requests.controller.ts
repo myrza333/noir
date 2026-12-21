@@ -3,7 +3,6 @@ import { HttpError } from "../lib/httpError";
 import { createRequestSchema } from "../lib/validation";
 import * as requests from "../services/requests.service";
 
-/** Ключ отмены клиент передаёт в заголовке X-Cancel-Token. */
 const tokenFrom = (req: Request) => {
   const token = req.get("x-cancel-token");
   if (!token) throw new HttpError(404, "Заявка не найдена");

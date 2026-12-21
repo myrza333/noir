@@ -1,4 +1,4 @@
-import { query } from "../config/db";
+import { isDuplicateError, query } from "../config/db";
 import { HttpError } from "../lib/httpError";
 import { generateToken, hashToken } from "../lib/tokens";
 import { phoneDigits, type CreateRequestInput, type RequestStatus } from "../lib/validation";
@@ -27,7 +27,6 @@ export type RequestRow = {
   created_at: Date;
 };
 
-/** Общий SELECT: заявка + название услуги (даже если услуга удалена). */
 export const REQUEST_SELECT = `
   select r.*, s.title as service_title
   from requests r join services s on s.id = r.service_id`;
@@ -44,7 +43,6 @@ export const toPublicRequest = (r: RequestRow): PublicRequest => ({
 
 const ACTIVE_EXISTS_MESSAGE = "С этого номера уже есть активная заявка. Отмените её или дождитесь звонка.";
 
-/** Создаёт заявку и возвращает ключ отмены. Сам ключ в базе не хранится — только его хеш. */
 export async function createRequest(input: CreateRequestInput) {
   if (!(await isServiceBookable(input.serviceId))) throw new HttpError(400, "Услуга недоступна");
 
@@ -58,8 +56,7 @@ export async function createRequest(input: CreateRequestInput) {
     const request = await getRequestById(rows[0]!.id);
     return { request: toPublicRequest(request!), cancelToken };
   } catch (err) {
-    // 23505 — нарушение уникального индекса «одна активная заявка на номер».
-    if ((err as { code?: string }).code === "23505") throw new HttpError(409, ACTIVE_EXISTS_MESSAGE);
+    if (isDuplicateError(err)) throw new HttpError(409, ACTIVE_EXISTS_MESSAGE);
     throw err;
   }
 }
@@ -77,7 +74,6 @@ async function getByToken(token: string): Promise<RequestRow> {
 
 export const getMyRequest = async (token: string) => toPublicRequest(await getByToken(token));
 
-/** Отмена клиентом по ключу. Повторная отмена ничего не меняет и не считается ошибкой. */
 export async function cancelMyRequest(token: string): Promise<PublicRequest> {
   const row = await getByToken(token);
   if (row.status !== "cancelled") {

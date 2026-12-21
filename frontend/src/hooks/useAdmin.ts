@@ -11,7 +11,7 @@ import {
   type ServiceInput,
 } from "@/services/admin.api";
 
-const POLL_MS = 30_000;
+export const ADMIN_POLL_MS = 30_000;
 
 export const adminKeys = {
   me: ["admin", "me"] as const,
@@ -22,11 +22,8 @@ export const adminKeys = {
 
 export const useMe = () => useQuery({ queryKey: adminKeys.me, queryFn: getMe, retry: false, staleTime: Infinity });
 
-/** Счётчики заявок; обновляются раз в 30 секунд, чтобы барбер видел новые без перезагрузки. */
 export const useStats = () =>
-  useQuery({ queryKey: adminKeys.stats, queryFn: getStats, refetchInterval: POLL_MS, staleTime: 0 });
-
-export const ADMIN_POLL_MS = POLL_MS;
+  useQuery({ queryKey: adminKeys.stats, queryFn: getStats, refetchInterval: ADMIN_POLL_MS, staleTime: 0 });
 
 export function usePatchRequest() {
   const qc = useQueryClient();
@@ -41,7 +38,6 @@ export function usePatchRequest() {
 
 export const useAdminServices = () => useQuery({ queryKey: adminKeys.services, queryFn: getAdminServices });
 
-/** После любых правок услуг обновляем и список в админке, и услуги на сайте. */
 function useInvalidateServices() {
   const qc = useQueryClient();
   return () => {

@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-// Те же правила, что в форме на сайте (frontend/src/lib/validation.ts).
-// В браузере — для удобства, здесь — для защиты: запрос можно отправить и в обход формы.
 export const countLetters = (value: string) => (value.match(/\p{L}/gu) ?? []).length;
 export const phoneDigits = (value: string) => value.replace(/\D/g, "");
 
@@ -25,8 +23,6 @@ export type CreateRequestInput = z.infer<typeof createRequestSchema>;
 
 export const requestStatusSchema = z.enum(["pending", "booked", "cancelled"]);
 export type RequestStatus = z.infer<typeof requestStatusSchema>;
-
-// ---- Админка ----
 
 export const listRequestsQuerySchema = z.object({
   status: requestStatusSchema.optional().catch(undefined),

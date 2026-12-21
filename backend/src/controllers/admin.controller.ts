@@ -16,7 +16,6 @@ const idFrom = (req: Request) => {
   return parsed.data;
 };
 
-// Заявки
 export const getRequests = async (req: Request, res: Response) => {
   res.json(await adminRequests.listRequests(listRequestsQuerySchema.parse(req.query)));
 };
@@ -29,7 +28,6 @@ export const patchRequest = async (req: Request, res: Response) => {
   res.json(await adminRequests.updateRequest(idFrom(req), patchRequestSchema.parse(req.body ?? {})));
 };
 
-// Услуги
 export const getServices = async (_req: Request, res: Response) => {
   res.json(await services.listAdminServices());
 };

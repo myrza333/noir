@@ -26,7 +26,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     try {
       await logout();
     } finally {
-      qc.clear(); // забываем все данные админки в памяти браузера
+      qc.clear();
       router.replace("/admin/login");
     }
   };

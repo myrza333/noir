@@ -1,6 +1,5 @@
 import { api } from "@/lib/axios";
 
-// Типы ответов публичного API бэкенда (backend/src/services/*.service.ts).
 export type RequestStatus = "pending" | "booked" | "cancelled";
 
 export type PublicService = {

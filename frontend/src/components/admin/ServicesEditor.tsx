@@ -12,9 +12,21 @@ import ServicesList from "./ServicesList";
 import f from "./forms.module.scss";
 import styles from "./Services.module.scss";
 
-// Черновики правок: id услуги → изменённые поля (строки — как их ввёл барбер).
 type Draft = Partial<Record<keyof ServiceInput, string>>;
 
+const toNumber = (value?: string) => (value === undefined ? undefined : Number(value));
+
+const draftToBody = (draft: Draft): Partial<ServiceInput> => ({
+  title: draft.title,
+  price: toNumber(draft.price),
+  durationMin: toNumber(draft.durationMin),
+});
+
+const withoutDraft = (drafts: Record<number, Draft>, id: number) => {
+  const next = { ...drafts };
+  delete next[id];
+  return next;
+};
 
 export default function ServicesEditor() {
   const { data: services, isPending, isError } = useAdminServices();
@@ -33,12 +45,9 @@ export default function ServicesEditor() {
     setMessage(null);
     setDrafts((prev) => {
       const draft: Draft = { ...prev[s.id], [field]: value };
-      // Если значение вернули к сохранённому — это уже не изменение.
       if (String(s[field]) === value) delete draft[field];
-      const next = { ...prev };
-      if (Object.keys(draft).length) next[s.id] = draft;
-      else delete next[s.id];
-      return next;
+      if (Object.keys(draft).length === 0) return withoutDraft(prev, s.id);
+      return { ...prev, [s.id]: draft };
     });
   };
 
@@ -52,15 +61,10 @@ export default function ServicesEditor() {
     let firstError: string | null = null;
 
     for (const id of changedIds) {
-      const draft = drafts[id]!;
-      const body: Partial<ServiceInput> = {};
-      if (draft.title !== undefined) body.title = draft.title;
-      if (draft.price !== undefined) body.price = Number(draft.price);
-      if (draft.durationMin !== undefined) body.durationMin = Number(draft.durationMin);
       try {
-        await patch.mutateAsync({ id, ...body });
+        await patch.mutateAsync({ id, ...draftToBody(drafts[id]!) });
       } catch (err) {
-        failed[id] = draft;
+        failed[id] = drafts[id]!;
         if (!firstError) {
           const info = apiError(err);
           const title = services.find((s) => s.id === id)?.title ?? "";
@@ -86,12 +90,7 @@ export default function ServicesEditor() {
   const handleDelete = (s: AdminService) => {
     if (!window.confirm(`Удалить услугу «${s.title}»? Она пропадёт с сайта. Старые заявки на неё сохранятся.`)) return;
     remove.mutate(s.id, {
-      onSuccess: () =>
-        setDrafts((prev) => {
-          const next = { ...prev };
-          delete next[s.id];
-          return next;
-        }),
+      onSuccess: () => setDrafts((prev) => withoutDraft(prev, s.id)),
       onError: (err) => setMessage({ error: true, text: apiError(err).message }),
     });
   };

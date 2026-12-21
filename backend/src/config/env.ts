@@ -1,8 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Тесты (vitest ставит NODE_ENV=test) и скрипты с флагом --test
-// работают с отдельной базой из .env.test, чтобы не трогать рабочие данные.
 export const isTest = process.env.NODE_ENV === "test" || process.argv.includes("--test");
 
 const envFile = path.resolve(process.cwd(), isTest ? ".env.test" : ".env");

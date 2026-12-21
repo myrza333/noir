@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 
-// На Vercel адрес бэкенда обязателен: без него сайт молча обращался бы к localhost.
 if (process.env.VERCEL && !process.env.API_URL) {
   throw new Error("Не задана переменная API_URL (адрес бэкенда на Render, без / в конце)");
 }

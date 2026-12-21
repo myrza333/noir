@@ -12,20 +12,18 @@ const loginSchema = z.object({
 });
 
 const cookieBase: CookieOptions = {
-  httpOnly: true, // JavaScript на странице не может прочитать cookie
-  sameSite: "lax", // cookie не уходит с запросами, отправленными с чужих сайтов
-  secure: env.isProd, // в продакшене — только по HTTPS
+  httpOnly: true,
+  sameSite: "lax",
+  secure: env.isProd,
   path: "/",
 };
 
 export const login = async (req: Request, res: Response) => {
   const { email, password, remember } = loginSchema.parse(req.body ?? {});
   const admin = email && password ? await verifyCredentials(email, password) : null;
-  // Один и тот же текст для неверного email и неверного пароля.
   if (!admin) throw new HttpError(401, "Неверный email или пароль");
 
   const { token, ttl } = await createSession(admin.id, remember);
-  // Без «Запомнить» cookie живёт до закрытия браузера (а сессия в базе — сутки).
   res.cookie(SESSION_COOKIE, token, remember ? { ...cookieBase, maxAge: ttl } : cookieBase);
   res.json({ email: admin.email });
 };

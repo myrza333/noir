@@ -4,8 +4,15 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Close } from "@/components/ui/Icons";
 import styles from "./Sheet.module.scss";
 
-/** Окно, выезжающее снизу. Открыто, пока компонент есть на странице. */
-export default function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export default function Sheet({
+  title,
+  onClose,
+  children,
+}: {
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -20,7 +27,6 @@ export default function Sheet({ title, onClose, children }: { title: string; onC
       className={styles.sheet}
       aria-labelledby="sheet-title"
       onCancel={(e) => {
-        // Esc и «назад» на Android: закрытие решает родитель (например, спросит про несохранённое).
         e.preventDefault();
         onClose();
       }}

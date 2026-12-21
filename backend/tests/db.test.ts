@@ -23,7 +23,9 @@ describe("database", () => {
 
   it("stores bcrypt hash, not plain password", async () => {
     await createAdmin("a@example.com", "secret123");
-    const { rows } = await query<{ password_hash: string }>("select password_hash from admins where email = $1", ["a@example.com"]);
+    const { rows } = await query<{ password_hash: string }>("select password_hash from admins where email = $1", [
+      "a@example.com",
+    ]);
     const hash = rows[0]!.password_hash;
     expect(hash).not.toBe("secret123");
     expect(hash.startsWith("$2")).toBe(true);

@@ -33,7 +33,6 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
-      // Открыли с карточки — в списке всегда услуга этой карточки, даже если раньше выбирали другую.
       const select = dialog.querySelector<HTMLSelectElement>("[name=service]");
       if (select && serviceId) select.value = String(serviceId);
       dialog.showModal();
@@ -64,7 +63,6 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
       try {
         await cancelMyRequest(token);
       } catch (err) {
-        // 404 — заявки уже нет; для клиента результат тот же.
         if (apiError(err).status !== 404) throw err;
       }
     },
@@ -92,7 +90,6 @@ export default function BookingModal({ open, serviceId, request, onClose }: Prop
       className={styles.dialog}
       aria-labelledby="booking-title"
       onClose={() => {
-        // Событие может прийти с задержкой, когда окно уже открыли снова, — тогда его не трогаем.
         if (!ref.current?.open) handleClose();
       }}
       onClick={(e) => {

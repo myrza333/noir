@@ -6,11 +6,9 @@ import { requireAdmin } from "../middlewares/requireAdmin";
 
 const router = Router();
 
-// Открытые маршруты
 router.post("/login", loginConnectionLimit, loginLimit, login);
 router.post("/logout", logout);
 
-// Всё ниже — только для вошедшего барбера
 router.use(requireAdmin);
 router.get("/me", me);
 

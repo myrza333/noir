@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import SectionLabel from "@/components/ui/SectionLabel";
 import BookingButton from "@/components/booking/BookingButton";
@@ -6,7 +7,7 @@ import { contacts } from "@/data/site";
 import section from "./Section.module.scss";
 import styles from "./Contacts.module.scss";
 
-const items = [
+const items: ContactItem[] = [
   { icon: <Phone />, label: "Телефон", value: contacts.phone, href: contacts.phoneHref },
   { icon: <Message />, label: "WhatsApp", value: contacts.whatsapp, href: contacts.whatsappHref },
   { icon: <Instagram />, label: "Instagram", value: contacts.instagram, href: contacts.instagramHref },
@@ -14,6 +15,34 @@ const items = [
   { icon: <Clock />, label: "Режим работы", value: contacts.hours },
   { icon: <MapPin />, label: "Адрес", value: contacts.address },
 ];
+
+type ContactItem = { icon: ReactNode; label: string; value: string; href?: string };
+
+function ContactCard({ icon, label, value, href }: ContactItem) {
+  const content = (
+    <>
+      <span className={styles.icon}>{icon}</span>
+      <span>
+        <span className={styles.label}>{label}</span>
+        <span className={styles.value}>{value}</span>
+      </span>
+    </>
+  );
+
+  if (!href) return <div className={styles.card}>{content}</div>;
+
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      className={styles.card}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      {content}
+    </a>
+  );
+}
 
 export default function Contacts() {
   return (
@@ -27,33 +56,9 @@ export default function Contacts() {
 
       <div className={styles.grid}>
         <div className={styles.list}>
-          {items.map((item) => {
-            const inner = (
-              <>
-                <span className={styles.icon}>{item.icon}</span>
-                <span>
-                  <span className={styles.label}>{item.label}</span>
-                  <span className={styles.value}>
-                    {item.value}
-                  </span>
-                </span>
-              </>
-            );
-            return item.href ? (
-              <a
-                key={item.label}
-                href={item.href}
-                className={styles.card}
-                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {inner}
-              </a>
-            ) : (
-              <div key={item.label} className={styles.card}>
-                {inner}
-              </div>
-            );
-          })}
+          {items.map((item) => (
+            <ContactCard key={item.label} {...item} />
+          ))}
         </div>
 
         <div className={styles.map}>

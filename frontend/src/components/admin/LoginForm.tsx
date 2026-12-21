@@ -17,7 +17,6 @@ export default function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const { data: me } = useMe();
 
-  // Уже вошли (cookie действительна) — сразу в панель.
   useEffect(() => {
     if (me) router.replace("/admin");
   }, [me, router]);
@@ -86,13 +85,7 @@ export default function LoginForm() {
         </p>
       )}
 
-      <Button
-        type="submit"
-        className={styles.submit}
-        icon={<ArrowUpRight />}
-        iconBadge
-        disabled={mutation.isPending}
-      >
+      <Button type="submit" className={styles.submit} icon={<ArrowUpRight />} iconBadge disabled={mutation.isPending}>
         {mutation.isPending ? "Входим…" : "Войти"}
       </Button>
     </form>

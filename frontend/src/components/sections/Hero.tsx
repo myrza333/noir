@@ -20,9 +20,7 @@ export default function Hero() {
             NOIR<span className={styles.dot}>.</span>
           </h1>
           <p className={styles.tagline}>Стиль с характером.</p>
-          <p className={styles.lead}>
-            Мужские стрижки и уход за бородой в самом сердце Бишкека.
-          </p>
+          <p className={styles.lead}>Мужские стрижки и уход за бородой в самом сердце Бишкека.</p>
           <div className={styles.actions}>
             <BookingButton icon={<ArrowUpRight />} iconBadge>
               Записаться на стрижку

@@ -6,8 +6,6 @@ import { errorHandler } from "./middlewares/error.middleware";
 
 const app = express();
 
-// Сервер стоит за прокси (Vercel → Render): доверяем X-Forwarded-For,
-// чтобы лимиты считались по настоящему IP клиента, а не по IP прокси.
 app.set("trust proxy", Number(process.env.TRUST_PROXY ?? 1));
 app.use(helmet());
 app.use(express.json({ limit: "10kb" }));

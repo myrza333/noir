@@ -24,38 +24,33 @@ export default function Header() {
 
   return (
     <>
-    <header className={`${styles.header} ${scrolled || menuOpen ? styles.scrolled : ""}`}>
-      <div className={styles.inner}>
-        <Logo />
+      <header className={`${styles.header} ${scrolled || menuOpen ? styles.scrolled : ""}`}>
+        <div className={styles.inner}>
+          <Logo />
 
-        <nav className={styles.nav} aria-label="Основная навигация">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.label}
-            </a>
-          ))}
-        </nav>
+          <nav className={styles.nav} aria-label="Основная навигация">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
-        <div className={styles.actions}>
-          <BookingButton
-            className={styles.cta}
-            size="sm"
-            icon={<ArrowUpRight />}
-            iconBadge
-          >
-            Записаться
-          </BookingButton>
-          <button
-            className={styles.burger}
-            aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <Close /> : <Menu />}
-          </button>
+          <div className={styles.actions}>
+            <BookingButton className={styles.cta} size="sm" icon={<ArrowUpRight />} iconBadge>
+              Записаться
+            </BookingButton>
+            <button
+              className={styles.burger}
+              aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <Close /> : <Menu />}
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
 
       <div className={`${styles.mobile} ${menuOpen ? styles.mobileOpen : ""}`}>
         {navLinks.map((l) => (

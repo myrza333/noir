@@ -13,7 +13,6 @@ import StatusBadge from "./StatusBadge";
 import f from "./forms.module.scss";
 import styles from "./Sheet.module.scss";
 
-/** Заявка на телефоне: позвонить, вписать время, записать или отменить. */
 export default function RequestSheet({ request: r, onClose }: { request: AdminRequest; onClose: () => void }) {
   const patch = usePatchRequest();
   const [note, setNote] = useState(r.note);
@@ -21,9 +20,10 @@ export default function RequestSheet({ request: r, onClose }: { request: AdminRe
 
   const save = (status?: RequestStatus) => {
     if (patch.isPending) return;
-    const text = note.trim();
-    const body = { ...(status && { status }), ...(text !== r.note && { note: text }) };
-    if (Object.keys(body).length === 0) return onClose();
+    const body: { status?: RequestStatus; note?: string } = {};
+    if (status) body.status = status;
+    if (note.trim() !== r.note) body.note = note.trim();
+    if (!body.status && body.note === undefined) return onClose();
     setError(null);
     patch.mutate({ id: r.id, ...body }, { onSuccess: onClose, onError: (err) => setError(apiError(err).message) });
   };

@@ -79,7 +79,6 @@ export const Close = (p: P) => (
   </svg>
 );
 
-
 export const Inbox = (p: P) => (
   <svg {...base} {...p}>
     <path d="M3 13h5l1.5 3h5L16 13h5" />

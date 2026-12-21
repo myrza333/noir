@@ -33,12 +33,7 @@ export default function ServiceCard({ service: s, index }: { service: PublicServ
           <span>≈ {s.durationMin} мин</span>
         </div>
         <div className={styles.action}>
-          <Button
-            variant={booked ? "primary" : "ghost"}
-            size="sm"
-            icon={<ArrowUpRight />}
-            onClick={() => open(s.id)}
-          >
+          <Button variant={booked ? "primary" : "ghost"} size="sm" icon={<ArrowUpRight />} onClick={() => open(s.id)}>
             {booked ? "Ваша заявка" : "Записаться"}
           </Button>
         </div>

@@ -8,7 +8,6 @@ import BookingModal from "./BookingModal";
 type BookingContextValue = {
   open: (serviceId?: number) => void;
   close: () => void;
-  /** Активная заявка клиента (ждёт звонка или записан) — восстанавливается по ключу после перезагрузки. */
   request: PublicRequest | null;
 };
 

@@ -1,7 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Первая линия защиты админки: без cookie сессии страницы панели даже не открываются.
-// Настоящая проверка сессии — на бэкенде (GET /api/admin/me и каждый запрос /api/admin/*).
 const SESSION_COOKIE = "noir_session";
 const LOGIN_PATH = "/admin/login";
 

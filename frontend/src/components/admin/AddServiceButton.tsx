@@ -8,10 +8,6 @@ import { useCompact } from "@/hooks/useCompact";
 import { apiError } from "@/lib/apiError";
 import ServiceSheet from "./ServiceSheet";
 
-/**
- * На компьютере создаёт скрытую услугу-заготовку: барбер заполняет её и включает «На сайте».
- * На телефоне открывает окно, где услугу сразу заполняют целиком.
- */
 export default function AddServiceButton() {
   const create = useCreateService();
   const compact = useCompact();

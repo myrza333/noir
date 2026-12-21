@@ -9,7 +9,6 @@ let agent: ReturnType<typeof request.agent>;
 beforeEach(async () => {
   await resetDb();
   await createAdmin("barber@example.com", "secret123");
-  // agent хранит cookie между запросами — как браузер
   agent = request.agent(app);
   await agent.post("/api/admin/login").send({ email: "barber@example.com", password: "secret123" }).expect(200);
 });
@@ -35,7 +34,13 @@ describe("admin API", () => {
 
     const first = await agent.get("/api/admin/requests");
     expect(first.body).toHaveLength(1);
-    expect(first.body[0]).toMatchObject({ name: "Азамат", serviceTitle: "Мужская стрижка", status: "pending", isNew: true, note: "" });
+    expect(first.body[0]).toMatchObject({
+      name: "Азамат",
+      serviceTitle: "Мужская стрижка",
+      status: "pending",
+      isNew: true,
+      note: "",
+    });
 
     const second = await agent.get("/api/admin/requests");
     expect(second.body[0].isNew).toBe(false);
@@ -69,10 +74,28 @@ describe("admin API", () => {
     expect((await agent.patch("/api/admin/requests/abc").send({ status: "booked" })).status).toBe(404);
   });
 
+  it("clears the cancelled-by-client mark only when the request is reopened", async () => {
+    const { body } = await newRequest();
+    const id = body.request.id;
+    await request(app).post("/api/requests/mine/cancel").set("X-Cancel-Token", body.cancelToken).expect(200);
+
+    const noted = await agent.patch(`/api/admin/requests/${id}`).send({ note: "не берёт трубку" });
+    expect(noted.body).toMatchObject({ status: "cancelled", cancelledByClient: true });
+
+    const reopened = await agent.patch(`/api/admin/requests/${id}`).send({ status: "booked" });
+    expect(reopened.body).toMatchObject({ status: "booked", cancelledByClient: false });
+  });
+
   it("creates hidden service, edits and soft-deletes", async () => {
-    const created = await agent.post("/api/admin/services").send({ title: "Камуфляж седины", price: 900, durationMin: 30 });
+    const created = await agent
+      .post("/api/admin/services")
+      .send({ title: "Камуфляж седины", price: 900, durationMin: 30 });
     expect(created.status).toBe(201);
-    expect(created.body).toMatchObject({ title: "Камуфляж седины", isVisible: false, image: "/images/about-tools.jpg" });
+    expect(created.body).toMatchObject({
+      title: "Камуфляж седины",
+      isVisible: false,
+      image: "/images/about-tools.jpg",
+    });
     const id = created.body.id;
 
     expect((await request(app).get("/api/services")).body).toHaveLength(3);

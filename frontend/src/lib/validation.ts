@@ -1,5 +1,3 @@
-// Правила формы записи. Те же правила продублированы на сервере:
-// проверка в браузере — для удобства, на сервере — для защиты.
 export type BookingErrors = { service?: string; name?: string; phone?: string };
 
 export const countLetters = (value: string) => (value.match(/\p{L}/gu) ?? []).length;

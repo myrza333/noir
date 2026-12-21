@@ -4,15 +4,20 @@ import { pool } from "../config/db";
 
 const MIGRATIONS_DIR = path.join(__dirname, "migrations");
 
-// Применяет .sql-файлы из migrations/ по порядку имён.
-// Уже применённые запоминаются в таблице schema_migrations и не запускаются повторно.
 export async function runMigrations(): Promise<string[]> {
   const client = await pool.connect();
   const applied: string[] = [];
   try {
-    await client.query("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())");
-    const done = new Set((await client.query<{ name: string }>("select name from schema_migrations")).rows.map((r) => r.name));
-    const files = fs.readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort();
+    await client.query(
+      "create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())",
+    );
+    const done = new Set(
+      (await client.query<{ name: string }>("select name from schema_migrations")).rows.map((r) => r.name),
+    );
+    const files = fs
+      .readdirSync(MIGRATIONS_DIR)
+      .filter((f) => f.endsWith(".sql"))
+      .sort();
 
     for (const file of files) {
       if (done.has(file)) continue;

@@ -1,8 +1,3 @@
-// ЗАГЛУШКИ: все контакты вымышленные, заменить на реальные перед запуском.
-// - улицы "Примерная" в Бишкеке нет;
-// - код оператора 000 не существует, номера никому не принадлежат;
-// - example.com — зарезервированный домен для примеров (RFC 2606);
-// - ссылка Instagram ведёт на главную, а не на чужой аккаунт.
 export const contacts = {
   city: "Бишкек",
   address: "г. Бишкек, ул. Примерная, 1",
@@ -24,5 +19,4 @@ export const navLinks = [
   { href: "#contacts", label: "Контакты" },
 ];
 
-export const formatPrice = (value: number) =>
-  `${value.toLocaleString("ru-RU")} сом`;
+export const formatPrice = (value: number) => `${value.toLocaleString("ru-RU")} сом`;

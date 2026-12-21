@@ -35,7 +35,6 @@ export const toAdminService = (r: ServiceRow): AdminService => ({
   sortOrder: r.sort_order,
 });
 
-/** Услуги для сайта: только видимые и не удалённые. */
 export async function listVisibleServices(): Promise<PublicService[]> {
   const { rows } = await query<ServiceRow>(
     "select * from services where is_visible and deleted_at is null order by sort_order, id",
@@ -43,13 +42,10 @@ export async function listVisibleServices(): Promise<PublicService[]> {
   return rows.map(toPublicService);
 }
 
-/** Можно ли сейчас записаться на услугу. */
 export async function isServiceBookable(id: number): Promise<boolean> {
   const { rowCount } = await query("select 1 from services where id = $1 and is_visible and deleted_at is null", [id]);
   return Boolean(rowCount);
 }
-
-// ---- Админка ----
 
 export const DEFAULT_SERVICE_IMAGE = "/images/about-tools.jpg";
 
@@ -58,8 +54,11 @@ export async function listAdminServices(): Promise<AdminService[]> {
   return rows.map(toAdminService);
 }
 
-/** Новая услуга создаётся скрытой, чтобы недописанная карточка не появилась на сайте. */
-export async function createService(input: { title: string; price: number; durationMin: number }): Promise<AdminService> {
+export async function createService(input: {
+  title: string;
+  price: number;
+  durationMin: number;
+}): Promise<AdminService> {
   const { rows } = await query<ServiceRow>(
     `insert into services (title, price, duration_min, image, is_visible, sort_order)
      values ($1, $2, $3, $4, false, (select coalesce(max(sort_order), 0) + 1 from services))
@@ -83,13 +82,19 @@ export async function updateService(
        updated_at   = now()
      where id = $1 and deleted_at is null
      returning *`,
-    [id, patch.title ?? null, patch.price ?? null, patch.durationMin ?? null, patch.isVisible ?? null, patch.sortOrder ?? null],
+    [
+      id,
+      patch.title ?? null,
+      patch.price ?? null,
+      patch.durationMin ?? null,
+      patch.isVisible ?? null,
+      patch.sortOrder ?? null,
+    ],
   );
   if (!rows[0]) throw new HttpError(404, "Услуга не найдена");
   return toAdminService(rows[0]);
 }
 
-/** «Мягкое» удаление: услуга пропадает везде, но старые заявки сохраняют её название. */
 export async function softDeleteService(id: number): Promise<void> {
   const { rowCount } = await query(
     "update services set deleted_at = now(), is_visible = false, updated_at = now() where id = $1 and deleted_at is null",

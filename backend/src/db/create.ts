@@ -1,8 +1,6 @@
 import { Client } from "pg";
 import { env } from "../config/env";
 
-// Создаёт базу из DATABASE_URL, если её ещё нет (нужно только для локального PostgreSQL;
-// в Neon база создаётся в панели). Подключаемся к служебной базе "postgres".
 async function main() {
   const url = new URL(env.databaseUrl);
   const dbName = decodeURIComponent(url.pathname.slice(1));

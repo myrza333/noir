@@ -12,35 +12,18 @@ type Common = {
   children: ReactNode;
 };
 
-type AsButton = Common &
-  ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
+type AsButton = Common & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
 type AsLink = Common & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 export default function Button(props: AsButton | AsLink) {
-  const {
-    variant = "primary",
-    size = "md",
-    icon,
-    iconBadge = false,
-    className,
-    children,
-    ...rest
-  } = props;
+  const { variant = "primary", size = "md", icon, iconBadge = false, className, children, ...rest } = props;
 
-  const cls = [
-    styles.btn,
-    styles[variant],
-    size === "sm" ? styles.sm : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const cls = [styles.btn, styles[variant], size === "sm" ? styles.sm : "", className ?? ""].filter(Boolean).join(" ");
 
   const content = (
     <>
       <span>{children}</span>
-      {icon &&
-        (iconBadge ? <span className={styles.iconWrap}>{icon}</span> : icon)}
+      {icon && (iconBadge ? <span className={styles.iconWrap}>{icon}</span> : icon)}
     </>
   );
 
@@ -53,11 +36,7 @@ export default function Button(props: AsButton | AsLink) {
   }
 
   return (
-    <button
-      type="button"
-      className={cls}
-      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
-    >
+    <button type="button" className={cls} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>
       {content}
     </button>
   );

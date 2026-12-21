@@ -4,7 +4,6 @@ import { seed, upsertAdmin } from "../src/db/seed";
 
 let migrated = false;
 
-/** Чистая тестовая база: таблицы на месте, данные сброшены, три услуги заново. */
 export async function resetDb() {
   if (!migrated) {
     await runMigrations();

@@ -10,7 +10,6 @@ import styles from "./CompactList.module.scss";
 
 const PAGE = 10;
 
-/** Вторая строка: самое важное для этого статуса. */
 function Summary({ r }: { r: AdminRequest }) {
   if (r.status === "pending")
     return (
@@ -31,10 +30,8 @@ function Summary({ r }: { r: AdminRequest }) {
   );
 }
 
-/** Заявки на телефоне: короткие строки, подробности — в окне. */
 export default function RequestsList({ requests }: { requests: AdminRequest[] }) {
   const [limit, setLimit] = useState(PAGE);
-  // Храним саму заявку: окно не пропадёт, если автообновление уберёт её из текущей вкладки.
   const [opened, setOpened] = useState<AdminRequest | null>(null);
 
   return (

@@ -10,7 +10,6 @@ import f from "./forms.module.scss";
 import s from "./Services.module.scss";
 import styles from "./Sheet.module.scss";
 
-/** Правка услуги на телефоне; без service — добавление новой. */
 export default function ServiceSheet({ service, onClose }: { service?: AdminService; onClose: () => void }) {
   const create = useCreateService();
   const patch = usePatchService();
@@ -24,11 +23,10 @@ export default function ServiceSheet({ service, onClose }: { service?: AdminServ
     isVisible: service?.isVisible ?? true,
   });
   const [form, setForm] = useState(initial);
-  // Если новая услуга создалась, а показать её на сайте не вышло, повтор не создаст вторую.
   const [id, setId] = useState(service?.id);
   const [error, setError] = useState<string | null>(null);
 
-  const dirty = (Object.keys(initial) as (keyof typeof initial)[]).some((key) => form[key] !== initial[key]);
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const set = (change: Partial<typeof form>) => {
     setError(null);
     setForm((prev) => ({ ...prev, ...change }));
@@ -50,7 +48,7 @@ export default function ServiceSheet({ service, onClose }: { service?: AdminServ
     try {
       let target = id;
       if (!target) {
-        target = (await create.mutateAsync(body)).id; // сервер создаёт услугу скрытой
+        target = (await create.mutateAsync(body)).id;
         setId(target);
       }
       await patch.mutateAsync({ id: target, ...body, isVisible: form.isVisible });
@@ -67,7 +65,8 @@ export default function ServiceSheet({ service, onClose }: { service?: AdminServ
 
   const handleDelete = () => {
     if (!service) return;
-    if (!window.confirm(`Удалить услугу «${service.title}»? Она пропадёт с сайта. Старые заявки на неё сохранятся.`)) return;
+    if (!window.confirm(`Удалить услугу «${service.title}»? Она пропадёт с сайта. Старые заявки на неё сохранятся.`))
+      return;
     remove.mutate(service.id, { onSuccess: onClose, onError: fail });
   };
 

@@ -8,7 +8,6 @@ import type { AdminService } from "@/services/admin.api";
 import ServiceSheet from "./ServiceSheet";
 import styles from "./CompactList.module.scss";
 
-/** Услуги на телефоне: короткие строки, правка — в окне. */
 export default function ServicesList({ services }: { services: AdminService[] }) {
   const [opened, setOpened] = useState<AdminService | null>(null);
 

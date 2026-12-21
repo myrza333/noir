@@ -5,7 +5,6 @@ import { pool } from "../src/config/db";
 
 afterAll(() => pool.end());
 
-// Пустой пароль: сервер отвечает 401 сразу, без медленного bcrypt.
 const attempt = (email: string, visitor: string, connection: string) =>
   request(app)
     .post("/api/admin/login")

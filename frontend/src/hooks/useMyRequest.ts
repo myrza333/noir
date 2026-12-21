@@ -5,10 +5,6 @@ import { getMyRequest, type PublicRequest } from "@/services/public.api";
 
 export const MY_REQUEST_KEY = ["myRequest"] as const;
 
-/**
- * Активная заявка этого браузера (по ключу из localStorage).
- * Если заявки больше нет или её закрыли — ключ удаляется и возвращается null.
- */
 export const useMyRequest = () =>
   useQuery({
     queryKey: MY_REQUEST_KEY,
@@ -17,17 +13,12 @@ export const useMyRequest = () =>
       if (!token) return null;
       try {
         const request = await getMyRequest(token);
-        if (request.status === "cancelled") {
-          clearBookingKey();
-          return null;
-        }
-        return request;
+        if (request.status !== "cancelled") return request;
       } catch (err) {
-        if (apiError(err).status === 404) {
-          clearBookingKey();
-          return null;
-        }
-        throw err;
+        if (apiError(err).status !== 404) throw err;
       }
+
+      clearBookingKey();
+      return null;
     },
   });

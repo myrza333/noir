@@ -31,7 +31,12 @@ describe("POST /api/requests", () => {
   it("creates request and returns cancel token", async () => {
     const res = await create(valid);
     expect(res.status).toBe(201);
-    expect(res.body.request).toMatchObject({ serviceId: 1, serviceTitle: "Мужская стрижка", status: "pending", name: "Азамат" });
+    expect(res.body.request).toMatchObject({
+      serviceId: 1,
+      serviceTitle: "Мужская стрижка",
+      status: "pending",
+      name: "Азамат",
+    });
     expect(typeof res.body.cancelToken).toBe("string");
 
     const { rows } = await query<{ cancel_token_hash: string }>("select cancel_token_hash from requests");

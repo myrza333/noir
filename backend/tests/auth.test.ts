@@ -12,7 +12,8 @@ const PASSWORD = "secret123";
 beforeEach(async () => {
   await resetDb();
   await createAdmin(EMAIL, PASSWORD);
-  for (const ip of ["::ffff:127.0.0.1", "127.0.0.1", "::1"]) await loginLimit.resetKey(`${ipKeyGenerator(ip)}|${EMAIL}`);
+  for (const ip of ["::ffff:127.0.0.1", "127.0.0.1", "::1"])
+    await loginLimit.resetKey(`${ipKeyGenerator(ip)}|${EMAIL}`);
 });
 afterAll(() => pool.end());
 
