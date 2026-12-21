@@ -1,7 +1,6 @@
 @use "../../styles/variables" as *;
 @use "../../styles/mixins" as *;
 
-// На телефоне плитки заменены вкладками с теми же числами.
 .stats {
   display: none;
   gap: 12px;
@@ -236,7 +235,6 @@
     gap: 10px;
   }
 
-  // Четыре равные вкладки: сверху число, под ним название. «Все» — последняя.
   .tabs {
     width: 100%;
     border-radius: $radius;

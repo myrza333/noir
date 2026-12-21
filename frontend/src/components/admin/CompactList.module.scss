@@ -1,7 +1,6 @@
 @use "../../styles/variables" as *;
 @use "../../styles/mixins" as *;
 
-// Короткий список для телефона: одна панель, строки разделены линиями.
 .list {
   list-style: none;
   border: 1px solid $border;
